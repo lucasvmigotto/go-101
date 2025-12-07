@@ -1,6 +1,9 @@
 {
     "name": "go-101",
-    "image": "mcr.microsoft.com/devcontainers/go:1.25-trixie",
+    "build": {
+        "dockerfile": "./Dockerfile",
+        "context": ".."
+    },
     "runArgs": [
         "--rm",
         "--name", "go-101",
@@ -37,7 +40,7 @@
         "docker-network": "[ -z $(docker network ls -qf 'name=go-network') ] && docker network create 'go-network' || echo 'Docker network already exists'"
     },
     "updateContentCommand": {
-        "build": ""
+        "build": "make build"
     },
     "customizations": {
         "vscode": {
