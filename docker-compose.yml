@@ -1,0 +1,31 @@
+services:
+  postgres:
+    image: postgres:18-trixie
+    container_name: postgres
+    hostname: postgres
+    environment:
+      POSTGRES_USER: ${DB_USERNAME:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-rootroot}
+      POSTGRES_DB: ${DB_DATABASE:-go_101}
+    volumes:
+      - go-postgres-data:/var/lib/postgresql
+    # ports:
+    #   - "${DB_PORT:-5432}:5432"
+    healthcheck:
+      test: |
+        pg_isready \
+          -U $$POSTGRES_USER \
+          -d $$POSTGRES_DB
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    networks:
+    - go-network
+
+volumes:
+  go-postgres-data:
+    external: true
+
+networks:
+  go-network:
+    external: true
